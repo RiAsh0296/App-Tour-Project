@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tooltipRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_4"
+    android:orientation="vertical">
+
+    <!-- Triangle (Top) -->
+    <View
+        android:id="@+id/triangleTop"
+        android:layout_width="@dimen/width_18"
+        android:layout_height="@dimen/height_10"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/triangle_up"
+        android:visibility="gone" />
+
+    <!-- Tooltip Card -->
+    <LinearLayout
+        android:id="@+id/tooltipCard"
+        android:layout_width="@dimen/width_300"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tooltip"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_12">
+
+        <!-- Title Row -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_4">
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_6"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="@string/title"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/endTour"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/endTour"
+                android:layout_width="@dimen/width_20"
+                android:layout_height="@dimen/height_20"
+                android:layout_marginStart="@dimen/margin_8"
+                android:background="@drawable/cancel_icon"
+                android:backgroundTint="@color/black"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:maxLines="3"
+            android:text="@string/description"
+            android:textColor="@color/subtitle_color"
+            android:textSize="@dimen/text_size_14" />
+
+        <!-- Footer Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20"
+            android:layout_marginBottom="@dimen/margin_4"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/previous"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif"
+                android:gravity="start"
+                android:text="@string/end_tour"
+                android:textColor="@color/light_gray"
+                android:textSize="@dimen/text_size_14" />
+
+            <TextView
+                android:id="@+id/progress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif"
+                android:gravity="center_vertical|center"
+                android:text="2/3"
+                android:textColor="@color/light_gray"
+                android:textSize="@dimen/text_size_12" />
+
+            <TextView
+                android:id="@+id/nextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif"
+                android:gravity="end"
+                android:text="Next >"
+                android:textColor="#571768"
+                android:textSize="@dimen/text_size_14"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Triangle (Bottom) -->
+    <View
+        android:id="@+id/triangleBottom"
+        android:layout_width="@dimen/width_18"
+        android:layout_height="@dimen/height_10"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/triangle_down"
+        android:visibility="gone" />
+
+</LinearLayout>
